@@ -7,19 +7,21 @@ const crea = (etiqueta, texto) => {
   return e;
 };
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cifra = (el, v) => { el.dataset.valor = v; if (el.update) el.update(v); else el.textContent = v; };
 
 /* Sementales: solo lo que el Centro ha publicado */
 const SEMENTALES = [
-  { nombre: "Dante", raza: "Landrace Danés", dato: "Línea materna. Se colecta martes y sábado." },
-  { nombre: "Pitzotl", raza: "Landrace", dato: "Línea materna. Sus hijos ya trabajan como sementales en la región." },
-  { nombre: "Fantasma", raza: "Pietrain Belga", dato: "Línea paterna, para lechón con más carne magra." },
-  { nombre: "Yorkshire", raza: "Yorkshire", dato: "Línea materna, buena para camadas y crianza." },
-  { nombre: "Pietrain Alemán", raza: "Pietrain", dato: "Línea paterna, para abasto." },
-  { nombre: "Tornado", raza: "Nuevo en el Centro", dato: "Recién entrenado. Pregunta su raza y disponibilidad." },
+  { nombre: "Dante", linea: "materna", raza: "Landrace Danés", dato: "Línea materna. Se colecta martes y sábado." },
+  { nombre: "Pitzotl", linea: "materna", raza: "Landrace", dato: "Línea materna. Sus hijos ya trabajan como sementales en la región." },
+  { nombre: "Fantasma", linea: "paterna", raza: "Pietrain Belga", dato: "Línea paterna, para lechón con más carne magra." },
+  { nombre: "Yorkshire", linea: "materna", raza: "Yorkshire", dato: "Línea materna, buena para camadas y crianza." },
+  { nombre: "Pietrain Alemán", linea: "paterna", raza: "Pietrain", dato: "Línea paterna, para abasto." },
+  { nombre: "Tornado", linea: "", raza: "Nuevo en el Centro", dato: "Recién entrenado. Pregunta su raza y disponibilidad." },
 ];
 
 for (const s of SEMENTALES) {
   const li = crea("li");
+  li.dataset.linea = s.linea;
   const cabeza = crea("div");
   cabeza.append(crea("h3", s.nombre), crea("span", s.raza));
   const boton = crea("a", "Pedir");
@@ -36,6 +38,19 @@ for (const s of SEMENTALES) {
 const nose = crea("option", "Recomiéndenme uno");
 nose.value = "el que me recomienden";
 $("#semental").append(nose);
+
+const lista = $("#lista-sementales");
+const filas = [...lista.children];
+for (const b of document.querySelectorAll("[data-filtro]")) {
+  b.addEventListener("click", () => {
+    for (const o of document.querySelectorAll("[data-filtro]")) o.setAttribute("aria-pressed", String(o === b));
+    for (const li of filas) {
+      if (!b.dataset.filtro || li.dataset.linea === b.dataset.filtro) lista.append(li);
+      else li.remove();
+    }
+    setTimeout(() => window.ScrollTrigger?.refresh(), 300);
+  });
+}
 
 /* Pedido */
 const forma = $("#forma");
@@ -65,6 +80,7 @@ function calcula() {
   const v = $("#fecha").value;
   if (!v) {
     $("#parto-fecha").textContent = "Elige una fecha.";
+    $("#faltan-caja").hidden = true;
     $("#hitos").replaceChildren();
     $("#avance").style.transform = "scaleX(0)";
     $("#compartir").removeAttribute("href");
@@ -88,13 +104,18 @@ function calcula() {
   const hoy = new Date();
   const van = Math.round((new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - base) / 864e5);
   $("#avance").style.transform = `scaleX(${Math.min(Math.max(van / 114, 0), 1)})`;
+  $("#faltan-caja").hidden = van < 0 || van >= 114;
+  cifra($("#faltan"), Math.max(114 - van, 0));
   $("#compartir").href = `https://wa.me/?text=${encodeURIComponent(
     `Cerda inseminada el ${corta(base)}\n` + hitos.map(([n, f]) => `${n}: ${corta(f)}`).join("\n")
   )}`;
 }
 const hoy = new Date();
 $("#fecha").value = `${hoy.getFullYear()}-${dosCifras(hoy.getMonth() + 1)}-${dosCifras(hoy.getDate())}`;
-$("#fecha").addEventListener("input", calcula);
+$("#fecha").addEventListener("input", () => {
+  if (document.startViewTransition && !quieto) document.startViewTransition(calcula);
+  else calcula();
+});
 calcula();
 
 /* Visor: ilustración de movilidad */
@@ -169,7 +190,7 @@ for (const b of document.querySelectorAll("[data-movilidad]")) {
   b.addEventListener("click", () => {
     movilidad = Number(b.dataset.movilidad);
     for (const o of document.querySelectorAll("[data-movilidad]")) o.setAttribute("aria-pressed", String(o === b));
-    $("#lectura").textContent = `Se mueven ${movilidad} de cada 100.`;
+    cifra($("#cifra"), movilidad);
     if (quieto) pinta(0, 0);
   });
 }
