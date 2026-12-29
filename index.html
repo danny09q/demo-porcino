@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Centro Genético Porcino La Concepción · Jiquipilco</title>
+<meta name="description" content="Dosis para inseminación artificial en cerdas y lechones para abasto en Santa Cruz Tepexpan, Jiquipilco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio">La Concepción<span>Centro Genético Porcino</span></a>
+  <nav>
+    <a href="#sementales">Sementales</a>
+    <a href="#parto">Fecha de parto</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="boton boton-chico" href="#pedido">Pedir dosis</a>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <img src="https://images.pexels.com/photos/29738142/pexels-photo-29738142.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Dos lechones blancos mirando a la cámara" fetchpriority="high">
+  <div class="portada-texto">
+    <h1>Buena genética para tus cerdas, desde Jiquipilco</h1>
+    <p>Dosis para inseminación artificial y lechones para abasto. Se envían por paquetería o se recogen en granja.</p>
+    <div class="acciones">
+      <a class="boton" href="#pedido">Pedir dosis</a>
+      <a class="boton boton-claro" href="#parto">Calcular fecha de parto</a>
+    </div>
+  </div>
+</section>
+
+<section class="hacemos aparece">
+  <h2>Qué hacemos en el Centro</h2>
+  <dl>
+    <div><dt>Dosis seminales</dt><dd>Para inseminación artificial en cerdas, de sementales en granja.</dd></div>
+    <div><dt>Lechones para abasto</dt><dd>Crías de nuestras líneas, listas para engorda.</dd></div>
+    <div><dt>Envío a tu municipio</dt><dd>Las dosis viajan emplayadas. Cotiza con tu código postal.</dd></div>
+    <div><dt>Asesoría</dt><dd>Consultas y asesorías, también en línea.</dd></div>
+  </dl>
+</section>
+
+<section class="laboratorio">
+  <div class="lab-texto">
+    <h2>Cada colecta se revisa al microscopio</h2>
+    <p>Se mide cuántos espermatozoides se mueven. Toca un botón y mira la diferencia.</p>
+    <div class="opciones" role="group" aria-label="Ejemplo de movilidad">
+      <button type="button" data-movilidad="90" aria-pressed="true">Muestra con 90 %</button>
+      <button type="button" data-movilidad="40" aria-pressed="false">Muestra con 40 %</button>
+    </div>
+    <p class="lectura" id="lectura" aria-live="polite">Se mueven 90 de cada 100.</p>
+    <p class="nota">Dibujo animado para explicar la prueba. No es una muestra real.</p>
+  </div>
+  <div class="visor"><canvas id="visor" aria-label="Ilustración de espermatozoides en movimiento" role="img"></canvas></div>
+</section>
+
+<section class="sementales aparece" id="sementales">
+  <h2>Líneas y sementales</h2>
+  <p>Tomados de las publicaciones del Centro. La disponibilidad cambia cada mes: confírmala al pedir.</p>
+  <ul id="lista-sementales"></ul>
+</section>
+
+<section class="sanidad aparece">
+  <img src="https://images.pexels.com/photos/29738145/pexels-photo-29738145.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Lechones mamando" loading="lazy">
+  <div>
+    <h2>Sanidad antes que venta</h2>
+    <p>A sementales y hembras reproductoras se les toma muestra de sangre para revisar:</p>
+    <ul class="enfermedades">
+      <li>PRRS</li><li>Circovirus (PCV2)</li><li>Parvovirus porcino</li><li>Leptospira</li><li>Aujeszky</li>
+    </ul>
+    <p class="nota">Pide los resultados vigentes del semental que te interese.</p>
+  </div>
+</section>
+
+<section class="parto" id="parto">
+  <h2>¿Cuándo pare tu cerda?</h2>
+  <p>Pon el día de la inseminación. La gestación dura unos 114 días.</p>
+  <label for="fecha">Día de la inseminación</label>
+  <input type="date" id="fecha">
+  <p class="parto-grande" id="parto-fecha" aria-live="polite"></p>
+  <div class="linea" aria-hidden="true"><i id="avance"></i></div>
+  <ol class="hitos" id="hitos"></ol>
+  <a class="boton boton-claro" id="compartir" target="_blank" rel="noopener">Guardar en mi WhatsApp</a>
+</section>
+
+<section class="pasos aparece">
+  <h2>Cómo pedir</h2>
+  <ol>
+    <li><strong>Avisa el celo.</strong> Escribe en cuanto la cerda empiece, para apartar dosis.</li>
+    <li><strong>Elige semental.</strong> Te confirman cuál está disponible.</li>
+    <li><strong>Recibe o recoge.</strong> Paquetería o en granja.</li>
+    <li><strong>Cuida la dosis.</strong> Mantenla entre 15 y 18 °C, sin sol, y aplícala pronto.</li>
+  </ol>
+</section>
+
+<section class="pedido" id="pedido">
+  <div>
+    <h2>Arma tu pedido</h2>
+    <p>Se abre WhatsApp con el mensaje escrito. Tú decides si lo envías.</p>
+  </div>
+  <form id="forma">
+    <label for="semental">Semental o línea</label>
+    <select id="semental"></select>
+    <label for="dosis">Número de dosis</label>
+    <input type="number" id="dosis" min="1" max="50" value="2" inputmode="numeric" required>
+    <fieldset>
+      <legend>Entrega</legend>
+      <label><input type="radio" name="entrega" value="granja" checked> Recojo en granja</label>
+      <label><input type="radio" name="entrega" value="envio"> Envío por paquetería</label>
+    </fieldset>
+    <div id="caja-cp" hidden>
+      <label for="cp">Código postal</label>
+      <input id="cp" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code">
+    </div>
+    <button class="boton" type="submit">Enviar por WhatsApp</button>
+  </form>
+</section>
+
+<section class="lechones aparece">
+  <img src="https://images.pexels.com/photos/31548249/pexels-photo-31548249.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Cerda amamantando a su camada" loading="lazy">
+  <div>
+    <h2>Lechones para abasto</h2>
+    <p>Pregunta por las camadas disponibles y la fecha de destete.</p>
+    <a class="boton" target="_blank" rel="noopener" href="https://wa.me/527121054596?text=Hola%2C%20quiero%20preguntar%20por%20lechones%20para%20abasto.">Preguntar por lechones</a>
+  </div>
+</section>
+
+<section class="opiniones aparece">
+  <h2>4.6 de 5 en Google Maps</h2>
+  <blockquote>“Muy buena la atención personalizada”<cite>Luis Becerril M.</cite></blockquote>
+  <blockquote>“Excelente atención, muy recomendable.”<cite>Oscar Castelán Juárez</cite></blockquote>
+  <p>El Centro también participa en formación veterinaria, como los Tópicos de la UAEH en junio de 2026.</p>
+</section>
+
+<section class="ubicacion aparece" id="ubicacion">
+  <h2>Dónde estamos</h2>
+  <p class="direccion">Santa Cruz Tepexpan, km 5<br>Jiquipilco, Estado de México</p>
+  <p>A unos 10 minutos de Ixtlahuaca. Confirma horario antes de ir.</p>
+  <div class="acciones">
+    <a class="boton" target="_blank" rel="noopener" href="https://maps.app.goo.gl/bAKAan6CUfqwhHYJ9">Cómo llegar</a>
+    <a class="boton boton-claro" target="_blank" rel="noopener" href="https://wa.me/527121054596">WhatsApp 712 105 4596</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Propuesta de página, pendiente de aprobación del Centro. Las fotos son de referencia (Pexels) y no muestran animales del Centro.</p>
+</footer>
+
+<script src="pagina.js"></script>
+</body>
+</html>
